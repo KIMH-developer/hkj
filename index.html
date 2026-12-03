@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#123f83">
+  <title>ZedWallet — Loan Demo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="demo-ribbon">DEMO ONLY · NO REAL MONEY OR LOANS</div>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" id="brandHome"><span class="brand-mark">Z</span><span>ZedWallet<small>Simple mobile finance</small></span></a>
+      <button class="icon-button hidden" id="logoutBtn" type="button" aria-label="Log out">↪</button>
+    </header>
+
+    <section class="screen active" id="loginScreen">
+      <div class="hero">
+        <div class="hero-symbol">Z</div>
+        <p class="eyebrow">WELCOME BACK</p>
+        <h1>Login to your wallet</h1>
+        <p class="muted">Enter your Zambia mobile number to continue.</p>
+      </div>
+      <form id="loginForm" class="panel">
+        <label for="phone">Zambia mobile number</label>
+        <div class="phone-field"><span>🇿🇲 +260</span><input id="phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="9XXXXXXXX" maxlength="10" required></div>
+        <p class="hint">Use a Zambian mobile number. Enter the number without +260.</p>
+        <p class="error" id="phoneError"></p>
+        <button class="primary" type="submit">Continue</button>
+      </form>
+      <p class="fineprint">This is an independent practice website and is not affiliated with EcoCash or any bank.</p>
+    </section>
+
+    <section class="screen" id="otpScreen">
+      <div class="hero compact">
+        <div class="hero-symbol">✓</div><p class="eyebrow">NUMBER CHECK</p>
+        <h1>Enter verification code</h1>
+        <p class="muted">Enter any six digits to continue with this demo.</p>
+        <p class="phone-preview" id="otpPhonePreview"></p>
+      </div>
+      <form id="otpForm" class="panel">
+        <label for="otp">Six-digit demo code</label>
+        <input class="otp-input" id="otp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••" required>
+        <p class="hint">No SMS is sent. Any six numeric digits are accepted.</p>
+        <p class="error" id="otpError"></p>
+        <button class="primary" type="submit">Verify and continue</button>
+        <button class="text-button" type="button" data-go="loginScreen">Change phone number</button>
+      </form>
+    </section>
+
+    <section class="screen" id="accountScreen">
+      <div class="hero compact">
+        <p class="eyebrow">ACCOUNT SETUP</p><h1>Your account details</h1>
+        <p class="muted">Enter sample details to personalise your demo wallet.</p>
+      </div>
+      <form id="accountForm" class="panel">
+        <label for="fullName">Full name</label><input id="fullName" type="text" placeholder="e.g. Chanda Banda" required maxlength="60">
+        <label for="email">Email address <span class="optional">(optional)</span></label><input id="email" type="email" placeholder="name@example.com">
+        <label for="accountPin">Create a demo PIN</label><input id="accountPin" type="password" inputmode="numeric" maxlength="4" minlength="4" placeholder="4 digits" required>
+        <p class="hint">Use a fictional PIN only. Do not enter a real banking or mobile-money PIN.</p>
+        <p class="error" id="accountError"></p>
+        <button class="primary" type="submit">Create demo account</button>
+      </form>
+    </section>
+
+    <section class="screen" id="dashboardScreen">
+      <div class="welcome-row"><div><p class="eyebrow">YOUR WALLET</p><h1>Hello, <span id="customerName">Customer</span></h1></div><span class="avatar" id="avatar">C</span></div>
+      <div class="balance-card">
+        <div class="balance-top"><span>Demo wallet balance</span><span class="status-dot">● Demo</span></div>
+        <div class="balance">ZWG <span id="balance">0.00</span></div>
+        <p>Illustrative balance · not withdrawable</p>
+      </div>
+      <div class="section-heading"><h2>What would you like to do?</h2></div>
+      <div class="action-grid">
+        <button class="action-card" data-go="loansScreen"><span class="action-icon">＋</span><b>Apply for a loan</b><small>View loan limits</small></button>
+        <button class="action-card" data-go="historyScreen"><span class="action-icon">▤</span><b>Loan history</b><small>View demo requests</small></button>
+        <button class="action-card" data-go="profileScreen"><span class="action-icon">◉</span><b>My profile</b><small>Account information</small></button>
+      </div>
+      <div class="notice"><b>Demo environment</b><p>Applications and decisions are simulated. This website does not provide credit or transfer funds.</p></div>
+    </section>
+
+    <section class="screen" id="loansScreen">
+      <div class="page-heading"><button class="back" data-go="dashboardScreen">←</button><div><p class="eyebrow">CREDIT SERVICES</p><h1>Choose a loan amount</h1></div></div>
+      <p class="muted">Select one of the available demo loan limits.</p>
+      <div class="loan-list" id="loanOptions">
+        <button class="loan-option" data-amount="1000"><span><b>ZWG 100 – 1,000</b><small>Short-term loan</small></span><span>›</span></button>
+        <button class="loan-option" data-amount="10000"><span><b>ZWG 5,000 – 10,000</b><small>1 month repayment</small></span><span>›</span></button>
+        <button class="loan-option" data-amount="35000"><span><b>ZWG 15,000 – 35,000</b><small>3 months repayment</small></span><span>›</span></button>
+        <button class="loan-option" data-amount="60000"><span><b>ZWG 40,000 – 60,000</b><small>6 or 12 months repayment</small></span><span>›</span></button>
+        <button class="loan-option" data-amount="80001"><span><b>Above ZWG 80,000</b><small>Up to 2 years repayment</small></span><span>›</span></button>
+      </div>
+      <p class="hint">The listed bands are the loan categories supplied for this demo. Amounts between the bands are not selectable.</p>
+    </section>
+
+    <section class="screen" id="applicationScreen">
+      <div class="page-heading"><button class="back" data-go="loansScreen">←</button><div><p class="eyebrow">NEW REQUEST</p><h1>Loan application</h1></div></div>
+      <form class="panel" id="loanForm">
+        <label for="loanAmount">Requested amount (ZWG)</label><input id="loanAmount" type="number" min="100" step="1" required>
+        <label for="period">Repayment period</label><select id="period" required></select>
+        <div class="calculation">
+          <div><span>Loan amount</span><b id="calcPrincipal">ZWG 0.00</b></div>
+          <div><span>One-time interest (5%)</span><b id="calcInterest">ZWG 0.00</b></div>
+          <div class="total"><span>Total repayment</span><b id="calcTotal">ZWG 0.00</b></div>
+        </div>
+        <p class="hint">Interest is calculated once: principal × 5%. Figures are illustrative.</p>
+        <label class="checkline"><input id="agree" type="checkbox" required> I understand this is a simulated demo application.</label>
+        <p class="error" id="loanError"></p>
+        <button class="primary" type="submit">Submit demo application</button>
+      </form>
+    </section>
+
+    <section class="screen" id="confirmationScreen">
+      <div class="success-mark">✓</div>
+      <p class="eyebrow center">APPLICATION RECEIVED</p><h1 class="center">Demo request submitted</h1>
+      <p class="muted center">Your simulated application has been recorded on this device.</p>
+      <div class="panel receipt" id="receipt"></div>
+      <div class="notice"><b>Simulated status: Pending</b><p>No lender has reviewed this request. No funds will be paid out.</p></div>
+      <button class="primary" data-go="dashboardScreen">Return to dashboard</button>
+      <button class="text-button" data-go="historyScreen">View loan history</button>
+    </section>
+
+    <section class="screen" id="historyScreen">
+      <div class="page-heading"><button class="back" data-go="dashboardScreen">←</button><div><p class="eyebrow">YOUR RECORDS</p><h1>Loan history</h1></div></div>
+      <div id="historyList" class="history-list"></div>
+    </section>
+
+    <section class="screen" id="profileScreen">
+      <div class="page-heading"><button class="back" data-go="dashboardScreen">←</button><div><p class="eyebrow">ACCOUNT</p><h1>My profile</h1></div></div>
+      <div class="panel profile-panel">
+        <div class="profile-avatar" id="profileAvatar">C</div>
+        <h2 id="profileName">Customer</h2>
+        <p class="muted" id="profilePhone">+260</p>
+        <div class="profile-row"><span>Wallet currency</span><b>ZWG</b></div>
+        <div class="profile-row"><span>Account type</span><b>Demo account</b></div>
+        <div class="profile-row"><span>Verification</span><b>Demo only</b></div>
+      </div>
+      <button class="secondary" id="profileLogout" type="button">Log out</button>
+    </section>
+
+    <footer class="footer">ZedWallet practice demo · Not a financial institution</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
